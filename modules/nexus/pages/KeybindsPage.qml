@@ -131,63 +131,28 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.extraSmall / 2
 
-        StyledRect {
+        SearchBar {
+            id: searchField
+
             Layout.fillWidth: true
             Layout.bottomMargin: Tokens.spacing.small
-            implicitHeight: searchLayout.implicitHeight + Tokens.padding.medium * 2
 
-            radius: Tokens.rounding.full
-            color: Colours.tPalette.m3surfaceContainerLowest
-            border.color: Colours.palette.m3outlineVariant
+            placeholderText: qsTr("Search shortcuts")
+            placeholderTextColor: Colours.palette.m3onSurfaceVariant
+            font: Tokens.font.body.large
 
-            Behavior on border.color {
+            bg.color: Colours.tPalette.m3surfaceContainerLowest
+            bg.border.color: Colours.palette.m3outlineVariant
+            searchIcon.fontStyle: Tokens.font.icon.medium
+            searchIcon.anchors.leftMargin: Tokens.padding.largeIncreased
+            clearIcon.font: Tokens.font.icon.medium
+            clearIcon.padding: Tokens.padding.extraSmall
+
+            Behavior on bg.border.color {
                 CAnim {}
             }
 
-            MouseArea {
-                anchors.fill: parent
-                cursorShape: Qt.IBeamCursor
-                onClicked: searchField.forceActiveFocus()
-            }
-
-            RowLayout {
-                id: searchLayout
-
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.margins: Tokens.padding.large
-                spacing: Tokens.spacing.small
-
-                MaterialIcon {
-                    text: "search"
-                    color: Colours.palette.m3onSurfaceVariant
-                    fontStyle: Tokens.font.icon.medium
-                }
-
-                StyledTextField {
-                    id: searchField
-
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-
-                    placeholderText: qsTr("Search shortcuts")
-                    placeholderTextColor: Colours.palette.m3onSurfaceVariant
-                    color: Colours.palette.m3onSurface
-                    font: Tokens.font.body.large
-
-                    onTextChanged: root.search = text
-                }
-
-                IconButton {
-                    visible: searchField.text.length > 0
-                    icon: "close"
-                    font: Tokens.font.icon.small
-                    type: IconButton.Text
-                    isRound: true
-                    onClicked: searchField.clear()
-                }
-            }
+            onTextChanged: root.search = text
         }
 
         Repeater {
@@ -223,6 +188,10 @@ PageBase {
                         first: index === 0
                         last: index === section.shown.length - 1
                         implicitHeight: rowLayout.implicitHeight + rowLayout.anchors.margins * 2
+
+                        HoverHandler {
+                            id: rowHover
+                        }
 
                         RowLayout {
                             id: rowLayout
@@ -285,12 +254,21 @@ PageBase {
 
                             IconButton {
                                 visible: rowLayout.editable
+                                // Reveal on row hover (or while recording, so the
+                                // cancel button stays reachable); space is always
+                                // reserved so the keycaps don't shift.
+                                opacity: rowLayout.recording || rowHover.hovered ? 1 : 0
+                                enabled: rowLayout.recording || rowHover.hovered
                                 Layout.alignment: Qt.AlignVCenter
                                 icon: rowLayout.recording ? "close" : "edit"
                                 font: Tokens.font.icon.small
                                 type: IconButton.Text
                                 isRound: true
                                 onClicked: root.recordingId = rowLayout.recording ? "" : row.modelData.id
+
+                                Behavior on opacity {
+                                    Anim {}
+                                }
                             }
 
                             Item {
