@@ -255,6 +255,7 @@ Singleton {
 
             groupOf(curComment).binds.push({
                 keys: normalizeKeys(keys),
+                rawKeys: keys,
                 action: deriveAction(args[1].trim(), curComment),
                 edit
             });
