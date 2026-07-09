@@ -1,0 +1,72 @@
+{
+    "appearance": {
+        "transparency": {
+            "enabled": true
+        }
+    },
+    "background": {
+        "wallpaperEnabled": true
+    },
+    "bar": {
+        "activeWindow": {
+            "compact": true,
+            "inverted": false,
+            "showOnHover": true
+        },
+        "clock": {
+            "background": true,
+            "showDate": true,
+            "showIcon": true
+        },
+        "persistent": true,
+        "popouts": {
+            "activeWindow": true,
+            "tray": true
+        },
+        "showOnHover": true,
+        "status": {
+            "showAudio": true,
+            "showKbLayout": true,
+            "showLockStatus": false,
+            "showMicrophone": false
+        },
+        "tray": {
+            "background": true,
+            "compact": true,
+            "recolour": false
+        },
+        "workspaces": {
+            "activeIndicator": true,
+            "activeTrail": true,
+            "maxWindowIcons": 1,
+            "occupiedBg": false,
+            "showWindows": true,
+            "showWindowsOnSpecialWorkspaces": true,
+            "shown": 4
+        }
+    },
+    "general": {
+        "apps": {
+            "terminal": [
+                "foot",
+                "zsh",
+                "-l"
+            ]
+        }
+    },
+    "launcher": {
+        "actionPrefix": ":",
+        "showOnHover": true,
+        "useFuzzy": {
+            "actions": true,
+            "apps": true
+        },
+        "vimKeybinds": true
+    },
+    "paths": {
+        "wallpaperDir": "~/.local/share/wallpaper"
+    },
+    "sidebar": {
+        "enabled": true
+    }
+}
